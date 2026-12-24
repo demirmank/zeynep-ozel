@@ -103,6 +103,66 @@ function sahne(id) {
   window.scrollTo(0, 0);
 }
 
+/* MÜZİKLER */
+
+const muzik1 = $("muzik1");
+const muzik2 = $("muzik2");
+
+let muzikBasladi = false;
+let ikinciMuzikBasladi = false;
+let muzikGecisi = false;
+
+function muzikBaslat() {
+  if (!muzik1 || muzikBasladi) return;
+
+  muzikBasladi = true;
+  muzik1.volume = 1;
+
+  muzik1.play().catch(error => {
+    muzikBasladi = false;
+    console.error("İlk müzik başlatılamadı:", error);
+  });
+}
+
+function ikinciMuzigeGec() {
+  if (!muzik2 || ikinciMuzikBasladi || muzikGecisi) return;
+
+  ikinciMuzikBasladi = true;
+  muzikGecisi = true;
+
+  muzik2.volume = 0;
+
+  muzik2.play().then(() => {
+    let ses = 0;
+
+    const gecis = setInterval(() => {
+      ses += 0.05;
+
+      muzik2.volume = Math.min(ses, 1);
+
+      if (muzik1) {
+        muzik1.volume = Math.max(1 - ses, 0);
+      }
+
+      if (ses >= 1) {
+        clearInterval(gecis);
+
+        if (muzik1) {
+          muzik1.pause();
+          muzik1.currentTime = 0;
+        }
+
+        muzikGecisi = false;
+      }
+    }, 150);
+
+  }).catch(error => {
+    ikinciMuzikBasladi = false;
+    muzikGecisi = false;
+    console.error("İkinci müzik başlatılamadı:", error);
+  });
+}
+
 /* FOTOĞRAF ALBÜMÜ */
 
 let sira = 0;
@@ -128,9 +188,10 @@ $("fotolar").addEventListener("click", () => {
   goster(sira + 1);
 });
 
-/* İLK EKRAN - MÜZİKSİZ */
+/* İLK EKRAN */
 
 $("ac").onclick = () => {
+  muzikBaslat();
   sahne("fotolar");
   goster(0);
 };
@@ -138,6 +199,7 @@ $("ac").onclick = () => {
 /* MEKTUP DAVETİ */
 
 $("devam").onclick = () => {
+  ikinciMuzigeGec();
   sahne("posta");
 };
 
