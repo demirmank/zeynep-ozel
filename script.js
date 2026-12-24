@@ -25,7 +25,7 @@ const fotolar = [
     not: "Ve fark etmeden, bir insan hayatının en güzel parçalarından biri hâline gelir."
   },
   {
-    src: "images/foto6.JPG",
+    src: "images/foto6.jpg",
     not: "Birlikte geçen zamanın ne kadar kıymetli olduğunu her geçen gün biraz daha anlarsın."
   },
   {
@@ -73,7 +73,7 @@ Bir yıl önce başlayan bu hikâyenin daha anlatılacak çok bölümü olduğun
 
 Birinci yılımız kutlu olsun sevgilim.
 
-Seni çok seviyorum. `;
+Seni çok seviyorum.`;
 
 /* FOTOĞRAF KARTLARI */
 
@@ -125,62 +125,12 @@ function goster(index) {
 
 $("fotolar").addEventListener("click", () => {
   if (!albumAktif) return;
-
   goster(sira + 1);
 });
 
-/* MÜZİKLER */
-
-const muzik1 = $("muzik1");
-const muzik2 = $("muzik2");
-
-let muzikBasladi = false;
-let muzikGecisi = false;
-
-function muzikDegistir(eski, yeni) {
-  if (!yeni || muzikGecisi) return;
-
-  muzikGecisi = true;
-  yeni.volume = 0;
-
-  yeni.play().then(() => {
-    let ses = 0;
-
-    const gecis = setInterval(() => {
-      ses += 0.05;
-
-      yeni.volume = Math.min(ses, 1);
-
-      if (eski) {
-        eski.volume = Math.max(1 - ses, 0);
-
-        if (ses >= 1) {
-          eski.pause();
-          eski.currentTime = 0;
-        }
-      }
-
-      if (ses >= 1) {
-        clearInterval(gecis);
-        muzikGecisi = false;
-      }
-    }, 150);
-
-  }).catch(() => {
-    muzikGecisi = false;
-  });
-}
-
-/* İLK EKRAN */
+/* İLK EKRAN - MÜZİKSİZ */
 
 $("ac").onclick = () => {
-  if (!muzikBasladi) {
-    muzikBasladi = true;
-
-    muzik1.volume = 1;
-    muzik1.play().catch(() => {});
-  }
-
   sahne("fotolar");
   goster(0);
 };
@@ -188,7 +138,6 @@ $("ac").onclick = () => {
 /* MEKTUP DAVETİ */
 
 $("devam").onclick = () => {
-  muzikDegistir(muzik1, muzik2);
   sahne("posta");
 };
 
@@ -233,10 +182,7 @@ $("zarf").onclick = () => {
 
 $("posta").addEventListener("click", (event) => {
   if (!mektupTamamlandi) return;
-
-  if (event.target.closest("#kagit")) {
-    return;
-  }
+  if (event.target.closest("#kagit")) return;
 
   sahne("son");
 });
