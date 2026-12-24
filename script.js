@@ -5,41 +5,41 @@ const $ = (id) => document.getElementById(id);
 
 const fotolar = [
   {
-    src: "images/foto1.jpeg",
+    src: "images/foto1.JPEG",
     not: "Bazen insan, hayatında neyin değişeceğini bilmeden bir yolculuğa başlar."
   },
   {
-    src: "images/foto2.jpeg",
+    src: "images/foto2.JPEG",
     not: "Sonra hiç beklemediği bir anda, sıradan günler güzelleşmeye başlar."
   },
   {
-    src: "images/foto3.jpeg",
+    src: "images/foto3.JPEG",
     not: "Küçük şeyler daha anlamlı, zaman daha değerli olur."
   },
   {
-    src: "images/foto4.jpeg",
+    src: "images/foto4.JPEG",
     not: "Bir mesaj, bir konuşma, küçücük bir an bile insanın gününü güzelleştirebilir."
   },
   {
-    src: "images/foto5.jpg",
+    src: "images/foto5.JPG",
     not: "Ve fark etmeden, bir insan hayatının en güzel parçalarından biri hâline gelir."
   },
   {
-    src: "images/foto6.jpg",
+    src: "images/foto6.JPG",
     not: "Birlikte geçen zamanın ne kadar kıymetli olduğunu her geçen gün biraz daha anlarsın."
   },
   {
-    src: "images/foto7.jpg",
+    src: "images/foto7.JPG",
     not: "Belki her şey her zaman istediğimiz gibi ilerlemedi, ama bazı hikâyeler kaldığı yerden devam etmeyi de öğreniyor."
   },
   {
-    src: "images/foto8.jpg",
+    src: "images/foto8.JPG",
     not: "Bugün geriye baktığımda, yeniden birbirimize bir şans vermiş olmamızın ne kadar kıymetli olduğunu düşünüyorum."
   }
 ];
 
 const sonFoto = {
-  src: "images/foto9.jpg",
+  src: "images/foto9.JPG",
   not: "Ve şimdi, geçmişte ne yaşadığımızdan çok, birlikte yazacağımız yeni güzel hikâyeleri düşünüyorum. İyi ki yollarımız yeniden kesişmiş. Seni seviyorum."
 };
 
