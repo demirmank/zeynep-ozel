@@ -1,0 +1,448 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&display=swap');
+
+:root {
+  --krem: #fffaf6;
+  --pembe: #c9959e;
+  --koyu-pembe: #805563;
+  --acik-pembe: #f5e7e7;
+  --yazi: #684b53;
+  --golge: rgba(116, 60, 80, .16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at top, #fffdfb 0%, #f8eeee 65%, #f3e4e5 100%);
+  color: var(--yazi);
+  font-family: "Cormorant Garamond", serif;
+}
+
+button {
+  font: inherit;
+}
+
+section {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+section.acik {
+  display: flex;
+  animation: sahneGel 1s ease both;
+}
+
+@keyframes sahneGel {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GENEL BUTON TASARIMI */
+
+button {
+  border: 1px solid var(--pembe);
+  border-radius: 35px;
+  padding: 13px 32px;
+  background: rgba(255, 250, 246, .8);
+  color: var(--koyu-pembe);
+  font-size: 1.15rem;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .3s ease;
+  box-shadow: 0 5px 18px rgba(116, 60, 80, .08);
+}
+
+button:hover {
+  background: var(--pembe);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(116, 60, 80, .17);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* İLK EKRAN */
+
+#giris h1 {
+  max-width: 600px;
+  margin: 0 0 35px;
+  color: var(--koyu-pembe);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* FOTOĞRAF ALBÜMÜ */
+
+#fotolar {
+  gap: 20px;
+  overflow: hidden;
+}
+
+#album {
+  width: min(100%, 370px);
+  height: min(490px, 60vh);
+  min-height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#album figure,
+#son figure {
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 12px 12px 20px;
+  background: #fffaf6;
+  box-shadow: 0 12px 35px var(--golge);
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) rotate(0deg) scale(.94);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+#album figure.aktif {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) rotate(-1.5deg) scale(1);
+  z-index: 2;
+}
+
+#album figure:nth-child(even).aktif {
+  transform: translateY(0) rotate(1.5deg) scale(1);
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f5eaea;
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#album figcaption,
+#son figcaption {
+  padding: 15px 5px 0;
+  color: var(--yazi);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* FOTOĞRAFA DOKUN BUTONU */
+
+.foto-dokun {
+  margin-top: 15px;
+  padding: 13px 34px;
+  border: 1px solid var(--pembe);
+  border-radius: 35px;
+  background: rgba(255, 250, 246, .85);
+  color: var(--koyu-pembe);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  letter-spacing: .4px;
+  box-shadow: 0 5px 18px rgba(116, 60, 80, .08);
+  animation: butonNefes 2.5s ease-in-out infinite;
+}
+
+.foto-dokun:hover {
+  background: var(--pembe);
+  color: white;
+  transform: translateY(-3px);
+}
+
+@keyframes butonNefes {
+  0%, 100% {
+    box-shadow: 0 5px 18px rgba(116, 60, 80, .08);
+  }
+
+  50% {
+    box-shadow: 0 5px 22px rgba(201, 149, 158, .3);
+  }
+}
+
+/* MEKTUP DAVETİ */
+
+#davet h2 {
+  color: var(--koyu-pembe);
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+/* ZARF */
+
+#posta {
+  gap: 20px;
+}
+
+#zarf {
+  width: 220px;
+  height: 145px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  position: relative;
+  background: #d9aab0;
+  box-shadow: 0 12px 30px var(--golge);
+  overflow: visible;
+  transition: transform .8s ease;
+}
+
+#zarf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e8c2c4;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 2;
+  transform-origin: top;
+  transition: transform .8s ease;
+}
+
+#zarf::after {
+  content: "♡";
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  color: #fffaf6;
+  font-size: 2rem;
+  z-index: 3;
+}
+
+#zarf.acildi::before {
+  transform: rotateX(180deg);
+}
+
+#zarf.acildi {
+  transform: translateY(20px);
+}
+
+#ipucu {
+  color: var(--koyu-pembe);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+/* MEKTUP KAĞIDI */
+
+#kagit {
+  width: min(100%, 650px);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 45px);
+  background: #fffaf4;
+  color: #59434a;
+  box-shadow: 0 12px 35px var(--golge);
+  border: 1px solid #ead9d5;
+  text-align: left;
+  white-space: pre-wrap;
+  font-family: "Courier Prime", monospace;
+  font-size: clamp(.9rem, 2.5vw, 1.05rem);
+  line-height: 1.9;
+  animation: kagitGel 1.2s ease both;
+}
+
+@keyframes kagitGel {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SON FOTOĞRAF */
+
+#son {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+#son.acik {
+  display: flex;
+}
+
+#son figure {
+  width: min(100%, 21rem, 52vh);
+  padding: .7rem .7rem 1rem;
+  margin: 0;
+  background: #fffaf6;
+  box-shadow: 0 1rem 2rem #743c5033;
+  opacity: 1;
+  position: relative;
+  pointer-events: auto;
+  transform: rotate(-1.5deg);
+  animation: gel 1.4s ease;
+}
+
+#son .foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+#son .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#son figcaption {
+  font-size: 1.15rem;
+}
+
+@keyframes gel {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.5deg);
+  }
+}
+
+/* LALE BAHÇESİ */
+
+.bahce {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .8;
+}
+
+.bahce svg {
+  max-width: 45px;
+  min-width: 25px;
+  animation: laleSalin 4s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes laleSalin {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+/* UÇUŞAN YAPRAKLAR */
+
+.p {
+  position: fixed;
+  top: -25px;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px 10px 2px 10px;
+  background: #d99aa9;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 4;
+  animation: yaprakDus 12s linear infinite;
+}
+
+@keyframes yaprakDus {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* TELEFON UYUMLULUĞU */
+
+@media (max-width: 600px) {
+  section {
+    padding: 25px 16px;
+  }
+
+  #album {
+    height: min(440px, 58vh);
+  }
+
+  #album figure {
+    width: min(100%, 290px);
+  }
+
+  #album figcaption {
+    font-size: 1rem;
+  }
+
+  .foto-dokun {
+    margin-top: 10px;
+  }
+
+  #zarf {
+    width: 190px;
+    height: 125px;
+  }
+
+  .bahce {
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
